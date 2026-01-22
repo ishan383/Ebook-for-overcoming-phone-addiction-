@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 21-Day Screen Reset System - eBook</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: #1a1a1a;
+            overflow: hidden;
+            color: #2c3e50;
+        }
+        
+        .ebook-reader {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .page-container {
+            width: 90%;
+            max-width: 800px;
+            height: 90vh;
+            background: white;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page {
+            width: 100%;
+            height: 100%;
+            padding: 60px;
+            overflow-y: auto;
+            display: none;
+            animation: fadeIn 0.4s ease-in;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Cover Page */
+        .cover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 60px;
+        }
+        
+        .cover h1 {
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .cover .subtitle {
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 50px;
+            opacity: 0.95;
+        }
+        
+        .cover .author {
+            font-size: 16px;
+            margin-top: 60px;
+            opacity: 0.9;
+            border-top: 2px solid rgba(255,255,255,0.3);
+            padding-top: 20px;
+        }
+        
+        /* Typography */
+        h1 {
+            font-size: 38px;
+            color: #1a1a1a;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        h2 {
+            font-size: 26px;
+            color: #2c3e50;
+            margin-top: 35px;
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            font-size: 20px;
+            color: #34495e;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        
+        p {
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        /* Scroll Stoppers */
+        .scroll-stopper {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            margin: 35px 0;
+            border-radius: 10px;
+            font-size: 22px;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .scroll-stopper-alt {
+            background: #ff6b6b;
+            color: white;
+            padding: 25px;
+            margin: 35px 0;
+            border-radius: 10px;
+            font-size: 19px;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        /* Bullet Points */
+        ul {
+            margin: 25px 0;
+            padding-left: 0;
+            list-style: none;
+        }
+        
+        li {
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+            padding-left: 35px;
+            position: relative;
+            color: #2c3e50;
+        }
+        
+        li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        ol {
+            margin: 25px 0;
+            padding-left: 25px;
+        }
+        
+        ol li {
+            padding-left: 15px;
+        }
+        
+        ol li::before {
+            display: none;
+        }
+        
+        /* Boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fe 100%);
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff4e6 100%);
+            border-left: 5px solid #ff9800;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+        
+        .danger-box {
+            background: linear-gradient(135deg, #ffe6e6 0%, #ffebee 100%);
+            border-left: 5px solid #f44336;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+        
+        .success-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8f4 100%);
+            border-left: 5px solid #4caf50;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+        
+        /* Day Sections */
+        .day-section {
+            background: #fafbfc;
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .day-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .day-title::before {
+            content: "●";
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        
+        /* Script Boxes */
+        .script-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8f4 100%);
+            border-left: 5px solid #4caf50;
+            padding: 20px;
+            margin: 25px 0;
+            font-style: italic;
+            border-radius: 8px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        
+        .script-label {
+            font-weight: 700;
+            font-style: normal;
+            color: #2e7d32;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        /* Checklist */
+        .checklist {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 18px;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+        
+        .checklist-item::before {
+            content: "☐";
+            font-size: 24px;
+            margin-right: 15px;
+            color: #667eea;
+            flex-shrink: 0;
+        }
+        
+        /* Stats/Numbers */
+        .big-stat {
+            text-align: center;
+            font-size: 72px;
+            font-weight: 700;
+            color: #667eea;
+            margin: 30px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        strong {
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+        
+        /* Navigation */
+        .nav-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(102, 126, 234, 0.5);
+        }
+        
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        
+        .page-number {
+            background: rgba(255,255,255,0.95);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #667eea;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .page { padding: 40px 30px; }
+            .cover h1 { font-size: 36px; }
+            h1 { font-size: 28px; }
+            .nav-btn { padding: 12px 20px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="ebook-reader">
+        <div class="page-container">
+            
+            <!-- PAGE 1: COVER -->
+            <div class="page active cover">
+                <h1>The 21-Day<br>Screen Reset<br>System</h1>
+                <div class="subtitle">
+                    A Parent's Guide to Reducing Phone Addiction in Teenagers Without Shouting, Punishment, or Extreme Restrictions
+                </div>
+                <div class="author">
+                    For Parents of Teens Ages 13–18
+                </div>
+            </div>
+
+            <!-- PAGE 2: INTRO -->
+            <div class="page">
+                <h1>Start Here</h1>
+                <p><strong>Your teenager isn't weak-willed.</strong></p>
+                <p><strong>You aren't a bad parent.</strong></p>
+                <div class="scroll-stopper">Phone addiction in teens is a DESIGN problem,<br>not a discipline problem.</div>
+                <p>This book gives you a 21-day system to reduce your teenager's phone dependency without:</p>
+                <ul>
+                    <li>Constant battles and arguments</li>
+                    <li>Confiscating devices overnight</li>
+                    <li>Damaging your relationship</li>
+                    <li>Feeling like the "bad guy"</li>
+                </ul>
+                <div class="highlight-box">
+                    <h3 style="margin-top: 0;">You Will Learn:</h3>
+                    <ul>
+                        <li>Why your teen's brain responds to phones differently than yours</li>
+                        <li>Why previous attempts failed (and it's not your fault)</li>
+                        <li>Exactly what to do each day for three weeks</li>
+                        <li>How to handle pushback calmly and effectively</li>
+                    </ul>
+                </div>
+                <div class="scroll-stopper-alt">You're not fighting your teenager.<br>You're working with how their brain actually functions.</div>
+            </div>
+
+            <!-- PAGE 3: WHY IT HAPPENS -->
+            <div class="page">
+                <h1>Why Phone Addiction Happens</h1>
+                <p>Teenagers are not addicted because they lack discipline. They're responding NORMALLY to ABNORMALLY powerful stimuli.</p>
+                <div class="scroll-stopper">Apps exploit teenage brain chemistry BETTER than teens can resist it.</div>
+                <h2>What's Actually Happening</h2>
+                <p>Social media platforms are engineered by PhDs to maximize dopamine. Every notification, like, and autoplay video is designed to trigger your brain's reward center.</p>
+                <div class="highlight-box">
+                    <h3 style="margin-top: 0;">The Vulnerable Teen Brain:</h3>
+                    <ul>
+                        <li>Impulse control is still developing until age 25.</li>
+                        <li>Reward systems are hypersensitive.</li>
+                        <li>Social validation is biologically more important to teens.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PAGE 4: WHY METHODS FAIL -->
+            <div class="page">
+                <h1>Why Traditional Methods Fail</h1>
+                <h2>❌ Scolding</h2>
+                <div class="warning-box">
+                    Triggers defensiveness. They feel attacked and shut down.
+                </div>
+                <h2>❌ Sudden Removal</h2>
+                <div class="warning-box">
+                    Creates panic and sneaking behavior. It's like removing a smoker's cigarettes without addressing the nicotine.
+                </div>
+                <h2>❌ Strict Bans</h2>
+                <p>They don't teach self-regulation and ignore the social reality teens live in today.</p>
+                <div class="scroll-stopper-alt">Methods fail when they try to control BEHAVIOR without changing the BRAIN PATTERNS driving it.</div>
+            </div>
+
+            <!-- PAGE 5: BRAIN BIOLOGY -->
+            <div class="page">
+                <h1>How the Teen Brain Works</h1>
+                <div class="success-box">
+                    <strong>The Reward System (Limbic)</strong><br>
+                    ✓ Matures EARLY. Hyperactive in teens. Makes rewards feel 10x more powerful.
+                </div>
+                <div class="danger-box">
+                    <strong>The Control System (Prefrontal Cortex)</strong><br>
+                    ✗ Matures LATE (mid-20s). This is the "Brakes" of the brain.
+                </div>
+                <div class="scroll-stopper">Your teen has a Ferrari engine<br>with bicycle brakes.</div>
+                <p>We cannot expect them to "just stop." We must build external structures to support their developing brain.</p>
+            </div>
+
+            <!-- PAGE 6: THE SYSTEM OVERVIEW -->
+            <div class="page">
+                <h1>The 21-Day System Overview</h1>
+                <div class="day-section">
+                    <div class="day-title">Week 1: Awareness & Alliance</div>
+                    <p>We stop fighting and start looking at data. The goal: make the phone use "visible" without judgment.</p>
+                </div>
+                <div class="day-section">
+                    <div class="day-title">Week 2: Environment & Friction</div>
+                    <p>We change the phone's environment to make it less rewarding. We add "friction" to the dopamine loops.</p>
+                </div>
+                <div class="day-section">
+                    <div class="day-title">Week 3: Replacement & Integration</div>
+                    <p>We fill the dopamine void with real-world activities and finalize "House Rules" that stick.</p>
+                </div>
+            </div>
+
+            <!-- PAGE 7: WEEK 1 -->
+            <div class="page">
+                <h1>Week 1: Awareness</h1>
+                <h2>The Reset Conversation</h2>
+                <div class="script-box">
+                    <span class="script-label">The Script:</span>
+                    "I've realized I'm on my phone too much and it's making me stressed. I want to do a family experiment. We aren't banning phones, but we are going to look at our Screen Time data together at dinner just to see how these apps try to grab our attention."
+                </div>
+                <div class="checklist">
+                    <h3>Week 1 Goals:</h3>
+                    <div class="checklist-item">Enable Screen Time tracking on all devices.</div>
+                    <div class="checklist-item">Perform 2-minute nightly data checks (No lecturing!).</div>
+                    <div class="checklist-item">Identify the top 3 "High-Dopamine" apps.</div>
+                </div>
+            </div>
+
+            <!-- PAGE 8: WEEK 2 -->
+            <div class="page">
+                <h1>Week 2: Friction</h1>
+                <p>Make the phone less addictive by removing the "Slot Machine" elements.</p>
+                <div class="day-section">
+                    <div class="day-title">Day 8: The "Gray" Shift</div>
+                    <p>Switch phone to Grayscale Mode. In black and white, apps like TikTok lose 80% of their "pull."</p>
+                </div>
+                <div class="day-section">
+                    <div class="day-title">Day 12: The Central Charging Station</div>
+                    <p>Phones no longer sleep in bedrooms. Buy physical alarm clocks. The phone lives in a kitchen basket 30 mins before bed.</p>
+                </div>
+                <div class="warning-box">
+                    Expect pushback on Day 12. Stay calm. Focus on "brain health" and "sleep quality."
+                </div>
+            </div>
+
+            <!-- PAGE 9: WEEK 3 -->
+            <div class="page">
+                <h1>Week 3: Integration</h1>
+                <p>A Reset fails if the teen is bored. Boredom triggers relapse.</p>
+                <h2>Dopamine Replacements</h2>
+                <ul>
+                    <li>Physical activity (gym, sports)</li>
+                    <li>Complex puzzles or board games</li>
+                    <li>Learning a high-engagement skill (cooking, music)</li>
+                </ul>
+                <div class="success-box">
+                    <h3>The Social Contract</h3>
+                    <p>Define <strong>Green Zones</strong> (educational), <strong>Yellow Zones</strong> (timed social media), and <strong>Red Zones</strong> (no phones at dinner/bedtime).</p>
+                </div>
+            </div>
+
+            <!-- PAGE 10: TROUBLESHOOTING -->
+            <div class="page">
+                <h1>Handling Pushback</h1>
+                <h3>"But my friends are all online!"</h3>
+                <p><strong>Response:</strong> "I want you to be social. Let's pick 2 hours where you're fully 'on' so you don't miss anything, but the rest of the day is yours."</p>
+                <div class="danger-box">
+                    <h3>The Slip-Up Protocol</h3>
+                    <p>If they break a rule: "We had a slip-up. Why was it hard to put down today? Let's try again tomorrow." No screaming, just inquiry.</p>
+                </div>
+            </div>
+
+            <!-- PAGE 11: CONCLUSION -->
+            <div class="page" style="text-align: center;">
+                <h1>You've Got This</h1>
+                <div class="big-stat">21</div>
+                <p>Days to a better relationship with your teen and their technology.</p>
+                <p style="margin-top: 40px;">You are teaching your child the most important skill of the 21st century: <strong>The ability to control their own attention.</strong></p>
+                <div class="highlight-box">Keep the "Data Check-ins" going. Keeping the invisible visible is the key to long-term success.</div>
+                <button class="nav-btn" onclick="goToPage(0)" style="margin-top: 20px;">Return to Start</button>
+            </div>
+
+        </div>
+
+        <div class="nav-controls">
+            <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">Previous</button>
+            <div class="page-number" id="pageIndicator">Page 1 / 11</div>
+            <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Next</button>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const pages = document.querySelectorAll('.page');
+        const pageIndicator = document.getElementById('pageIndicator');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function updateDisplay() {
+            pages.forEach((page, index) => {
+                page.classList.toggle('active', index === currentPage);
+                if(index === currentPage) page.scrollTop = 0;
+            });
+            
+            pageIndicator.innerText = `Page ${currentPage + 1} / ${pages.length}`;
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage === pages.length - 1;
+        }
+
+        function changePage(direction) {
+            currentPage += direction;
+            updateDisplay();
+        }
+
+        function goToPage(index) {
+            currentPage = index;
+            updateDisplay();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' && currentPage < pages.length - 1) changePage(1);
+            if (e.key === 'ArrowLeft' && currentPage > 0) changePage(-1);
+        });
+
+        updateDisplay();
+    </script>
+</body>
+</html>
